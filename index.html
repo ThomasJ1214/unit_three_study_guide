@@ -1,0 +1,1447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chemistry Honors — Study Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #faf8f5;
+  --surface: #ffffff;
+  --surface2: #f5f1ec;
+  --surface3: #ede8e1;
+  --border: #ddd8d0;
+  --border-soft: #e8e3dc;
+  --text: #27211b;
+  --text2: #56504a;
+  --muted: #9b9188;
+  --c1: #2d6ea8;  --c1b: rgba(45,110,168,0.09);
+  --c2: #b86b2a;  --c2b: rgba(184,107,42,0.09);
+  --c3: #2d8c66;  --c3b: rgba(45,140,102,0.09);
+  --c4: #6e4dbf;  --c4b: rgba(110,77,191,0.09);
+  --c5: #c03b3b;  --c5b: rgba(192,59,59,0.09);
+  --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 4px 12px rgba(0,0,0,0.04);
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  line-height: 1.7;
+  min-height: 100vh;
+}
+
+/* HEADER */
+header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 20px 32px 0;
+  position: sticky; top: 0; z-index: 100;
+}
+.header-top {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+header h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.2px;
+}
+.header-sub {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+/* TABS */
+.tabs { display: flex; gap: 0; overflow-x: auto; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab-btn {
+  padding: 9px 20px;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--muted);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.2s, border-color 0.2s;
+  position: relative; top: 1px;
+  letter-spacing: 0.1px;
+}
+.tab-btn:hover { color: var(--text2); }
+.tab-btn.active { color: var(--text); font-weight: 600; }
+.tab-btn[data-tab="0"].active { border-color: var(--c1); }
+.tab-btn[data-tab="1"].active { border-color: var(--c2); }
+.tab-btn[data-tab="2"].active { border-color: var(--c3); }
+.tab-btn[data-tab="3"].active { border-color: var(--c4); }
+.tab-btn[data-tab="4"].active { border-color: var(--c5); }
+
+/* LAYOUT */
+.content { max-width: 1000px; padding: 28px 28px 60px; }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; animation: rise 0.2s ease; }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* SECTION HEADER */
+.sec-hdr {
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 24px; padding-bottom: 16px;
+  border-bottom: 1px solid var(--border-soft);
+}
+.sec-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 1px;
+}
+.sec-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 26px; font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.3px;
+}
+.sec-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* ACCORDION */
+.accordion { display: flex; flex-direction: column; gap: 8px; }
+.acc-item {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+.acc-header {
+  display: flex; align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.15s;
+}
+.acc-header:hover { background: var(--surface2); }
+.acc-left { display: flex; align-items: center; gap: 10px; }
+.acc-alpha {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 1px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 2px 6px;
+  flex-shrink: 0;
+}
+.acc-label {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13.5px; font-weight: 600;
+  color: var(--text);
+}
+.acc-arrow {
+  font-size: 10px; color: var(--muted);
+  transition: transform 0.25s; flex-shrink: 0;
+  margin-left: 8px;
+}
+.acc-item.open .acc-arrow { transform: rotate(180deg); }
+.acc-body {
+  display: none;
+  padding: 0 18px 18px;
+  border-top: 1px solid var(--border-soft);
+}
+.acc-item.open .acc-body { display: block; animation: rise 0.15s; }
+
+/* CONTENT ELEMENTS */
+.grid { display: grid; gap: 10px; }
+.g2 { grid-template-columns: 1fr 1fr; }
+.g3 { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 680px) { .g2, .g3 { grid-template-columns: 1fr; } }
+
+.card {
+  background: var(--surface2);
+  border: 1px solid var(--border-soft);
+  border-radius: 8px;
+  padding: 13px 15px;
+}
+.card-title {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px; font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+/* FORMULA */
+.formula {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--border);
+  border-radius: 6px;
+  padding: 12px 15px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  color: var(--text2);
+  margin: 10px 0;
+  line-height: 1.8;
+}
+.formula .fl { font-size: 10.5px; font-family: 'DM Sans', sans-serif; color: var(--muted); text-transform: uppercase; letter-spacing: 0.7px; display: block; margin-bottom: 5px; }
+
+/* CALLOUTS */
+.callout {
+  border-radius: 7px;
+  padding: 11px 14px;
+  margin: 10px 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.callout-key {
+  background: #fef9ef;
+  border: 1px solid #f0dda0;
+  border-left: 3px solid #d4a017;
+}
+.callout-key::before { content: '💡 '; }
+.callout-warn {
+  background: #fff5f5;
+  border: 1px solid #f5c0c0;
+  border-left: 3px solid #d94f4f;
+}
+.callout-warn::before { content: '⚠️ '; }
+.callout-eg {
+  background: #f4f8ff;
+  border: 1px solid #c5d8f5;
+  border-left: 3px solid #4a7cc0;
+}
+.callout-eg::before { content: '📐 '; }
+.callout-mem {
+  background: #f4fdf8;
+  border: 1px solid #b8e8cf;
+  border-left: 3px solid #2d8c66;
+}
+.callout-mem::before { content: '🧠 '; }
+
+/* TABLE */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  margin-top: 10px;
+  background: var(--surface);
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--border-soft);
+}
+th {
+  background: var(--surface2);
+  padding: 9px 12px;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--muted);
+  border-bottom: 1px solid var(--border);
+}
+td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border-soft);
+  vertical-align: top;
+  line-height: 1.55;
+}
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: var(--surface2); }
+
+/* MISC */
+.pill {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 100px;
+  font-size: 11px;
+  font-weight: 500;
+}
+.p-blue { background: #e8f0fb; color: #2d6ea8; }
+.p-amber { background: #fef0e3; color: #b86b2a; }
+.p-green { background: #e6f5ef; color: #2d8c66; }
+.p-red { background: #fde9e9; color: #c03b3b; }
+.p-purple { background: #f0ebfa; color: #6e4dbf; }
+.p-gray { background: var(--surface2); color: var(--muted); border: 1px solid var(--border); }
+
+ul.cl { list-style: none; padding: 0; }
+ul.cl li { padding: 5px 0 5px 20px; position: relative; border-bottom: 1px solid var(--border-soft); font-size: 13.5px; }
+ul.cl li:last-child { border-bottom: none; }
+ul.cl li::before { content: '—'; position: absolute; left: 0; color: var(--muted); font-size: 11px; top: 7px; }
+
+ol.cl { padding-left: 20px; }
+ol.cl li { padding: 5px 0; font-size: 13.5px; line-height: 1.6; }
+
+h4 { font-family: 'DM Sans', sans-serif; font-size: 12.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.7px; color: var(--muted); margin: 16px 0 7px; }
+p { font-size: 13.5px; color: var(--text2); margin-bottom: 6px; }
+strong { color: var(--text); font-weight: 600; }
+.mt { margin-top: 12px; }
+.mb { margin-bottom: 12px; }
+.sep { height: 1px; background: var(--border-soft); margin: 14px 0; }
+
+/* Strength visual */
+.strength-rank {
+  display: flex; flex-direction: column; gap: 6px; margin: 10px 0;
+}
+.sr-item {
+  display: flex; align-items: center; gap: 10px; font-size: 12.5px;
+}
+.sr-bar { height: 8px; border-radius: 4px; flex-shrink: 0; }
+.sr-label { color: var(--text2); }
+
+/* worked example */
+.worked {
+  background: #f8f5ff;
+  border: 1px solid #d5c8f0;
+  border-radius: 8px;
+  padding: 13px 15px;
+  margin: 10px 0;
+}
+.worked-title {
+  font-size: 10.5px; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 0.8px; color: #6e4dbf; margin-bottom: 8px;
+}
+.worked p { color: var(--text); font-size: 13px; }
+.step { margin: 5px 0; font-size: 13px; }
+.step strong { color: #6e4dbf; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <h1>Chemistry Honors — Complete Study Guide</h1>
+    <span class="header-sub">5 units · In-depth · Click any section to expand</span>
+  </div>
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="0">⚛ 1. Intermolecular Forces</button>
+    <button class="tab-btn" data-tab="1">🌡 2. Phases &amp; Thermochemistry</button>
+    <button class="tab-btn" data-tab="2">💨 3. Gases &amp; KMT</button>
+    <button class="tab-btn" data-tab="3">🧪 4. Solutions</button>
+    <button class="tab-btn" data-tab="4">⚗ 5. Acids &amp; Bases</button>
+  </nav>
+</header>
+
+<main class="content">
+
+<!-- ===== TAB 1: IMFs ===== -->
+<div class="tab-panel active" id="tab-0">
+  <div class="sec-hdr">
+    <div class="sec-dot" style="background:var(--c1)"></div>
+    <span class="sec-num">UNIT 01</span>
+    <span class="sec-title">Intermolecular Forces</span>
+  </div>
+  <div class="accordion">
+
+    <div class="acc-item open">
+      <div class="acc-header"><div class="acc-left"><span class="acc-alpha">A</span><span class="acc-label">Types of Intermolecular Forces</span></div><span class="acc-arrow">▾</span></div>
+      <div class="acc-body">
+        <p>Intermolecular forces (IMFs) are the forces of attraction <em>between</em> molecules (not within them). These are much weaker than covalent or ionic bonds, but they control nearly all physical properties of substances.</p>
+        <table class="mt">
+          <tr><th>Force</th><th>Which Molecules?</th><th>What Causes It?</th><th>Relative Strength</th></tr>
+          <tr>
+            <td><strong>London Dispersion Forces (LDF)</strong></td>
+            <td>ALL molecules — every substance has LDF</td>
+            <td>Random movement of electrons creates a <strong>temporary, instantaneous dipole</strong>, which induces a dipole in neighboring molecules</td>
+            <td><span class="pill p-gray">Weakest (but dominant in large nonpolar molecules)</span></td>
+          </tr>
+          <tr>
+            <td><strong>Dipole-Dipole</strong></td>
+            <td>Polar molecules only (molecules with a permanent dipole moment)</td>
+            <td>Molecules have a permanent δ+ and δ− end due to unequal electronegativity. The δ+ end of one molecule is attracted to the δ− end of another.</td>
+            <td><span class="pill p-blue">Moderate</span></td>
+          </tr>
+          <tr>
+            <td><strong>Hydrogen Bonding</strong></td>
+            <td>Molecules where H is <em>directly bonded</em> to N, O, or F — and the neighboring molecule also has a lone pair on N, O, or F</td>
+            <td>H is so small and N/O/F so electronegative that H becomes intensely δ+. It's strongly attracted to the lone pair on the N/O/F of another molecule. This is a <em>special, much stronger</em> type of dipole-dipole.</td>
+            <td><span class="pill p-blue">Strong (~20 kJ/mol)</span></td>
+          </tr>
+          <tr>
+            <td><strong>Ion-Dipole</strong></td>
+            <td>An ion (from ionic compound) in the presence of a polar molecule (solvent)</td>
+            <td>The full charge of an ion (Na⁺, Cl⁻, etc.) attracts the oppositely-charged end of a polar molecule. This is what makes ionic compounds dissolve in water.</td>
+            <td><span class="pill p-amber">Strongest IMF</span></td>
+          </tr>
+        </table>
+        <div class="callout callout-key mt">Why does H-bond only involve N, O, F? These three elements are the most electronegative on the periodic table, AND they are small enough that they can get extremely close to the δ+ H atom. Larger atoms like S or Cl are too big to create a strong enough attraction.</div>
+        <div class="callout callout-warn">LDF exists in ALL molecules — even polar ones. When comparing two polar molecules, you compare ALL their forces together (LDF + dipole-dipole), not just dipole-dipole.</div>
+      </div>
+    </div>
+
+    <div class="acc-item">
+      <div class="acc-header"><div class="acc-left"><span class="acc-alpha">B</span><span class="acc-label">How Each IMF Forms — Step by Step</span></div><span class="acc-arrow">▾</span></div>
+      <div class="acc-body">
+        <h4>London Dispersion Forces (LDF)</h4>
+        <ol class="cl">
+          <li>Electrons in a molecule are constantly moving around — they're not perfectly evenly distributed at any given instant.</li>
+          <li>At some moment, more electrons happen to be on one side of the molecule — this creates a <strong>temporary (instantaneous) dipole</strong> with a δ− side and a δ+ side.</li>
+          <li>This temporary dipole in one molecule <strong>induces</strong> a dipole in the neighboring molecule — the electrons in the neighbor are repelled to the far side, making it also polarized.</li>
+          <li>The aligned temporary dipoles attract each other. This happens over and over, billions of times per second.</li>
+          <li>The key property is <strong>polarizability</strong>: how easily electrons can be distorted. Larger atoms with more electrons and looser electron clouds are more polarizable → stronger LDF.</li>
+        </ol>
+        <h4>Dipole-Dipole</h4>
+        <ol class="cl">
+          <li>A polar molecule has a <strong>permanent</strong> dipole because one atom is significantly more electronegative — electrons are pulled toward it, giving it a δ− charge, leaving the other atom δ+.</li>
+          <li>When polar molecules are near each other, they rotate and <strong>align</strong> so that δ+ ends point toward δ− ends.</li>
+          <li>This electrostatic attraction persists as long as the molecules are close — it's always present, unlike LDF which is random/temporary.</li>
+        </ol>
+        <h4>Hydrogen Bonding</h4>
+        <ol class="cl">
+          <li>H is covalently bonded to N, O, or F. Because these atoms are so electronegative, they pull electron density almost entirely away from H.</li>
+          <li>H becomes extremely δ+ — it's essentially a bare proton nucleus sticking out of the molecule with minimal electron shielding.</li>
+          <li>The δ+ H is attracted to a <strong>lone pair</strong> on the N, O, or F of a neighboring molecule. The lone pair acts as the negative source.</li>
+          <li>The resulting attraction is much stronger than regular dipole-dipole because H is tiny (no inner electron shell) so it can get very close to the lone pair.</li>
+        </ol>
+        <div class="callout callout-eg">Examples: H₂O, NH₃, HF, alcohols (R-OH), carboxylic acids (R-COOH), DNA base pairs (adenine–thymine, guanine–cytosine). Life depends on H-bonding.</div>
+      </div>
+    </div>
+
+    <div class="acc-item">
+      <div class="acc-header"><div class="acc-left"><span class="acc-alpha">C</span><span class="acc-label">Relative Strength of IMFs</span></div><span class="acc-arrow">▾</span></div>
+      <div class="acc-body">
+        <p>From strongest to weakest (within intermolecular forces):</p>
+        <div class="formula">Ion-Dipole >> H-Bond > Dipole-Dipole > LDF</div>
+        <div class="strength-rank">
+          <div class="sr-item"><div class="sr-bar" style="width:220px;background:var(--c2);opacity:0.85"></div><span class="sr-label">Ion-Dipole (~50–600 kJ/mol)</span></div>
+          <div class="sr-item"><div class="sr-bar" style="width:160px;background:var(--c1);opacity:0.85"></div><span class="sr-label">Hydrogen Bonding (~10–40 kJ/mol)</span></div>
+          <div class="sr-item"><div class="sr-bar" style="width:100px;background:var(--c1);opacity:0.5"></div><span class="sr-label">Dipole-Dipole (~5–20 kJ/mol)</span></div>
+          <div class="sr-item"><div class="sr-bar" style="width:60px;background:var(--border);"></div><span class="sr-label">LDF (~1–10 kJ/mol, but more for large molecules)</span></div>
+        </div>
+        <div class="callout callout-warn">Critical exception: A large nonpolar molecule can have STRONGER LDF than a small polar molecule has dipole-dipole. For example, I₂ (nonpolar, heavy) has a higher boiling point than HCl (polar, light) because its LDF are so strong. Always compare molecular sizes!</div>
+        <div class="callout callout-mem">Order of magnitude: H-bonds are about 5–10× stronger than regular dipole-dipole, and about 10–40× stronger than typical LDF. But remember, this depends heavily on molecular size.</div>
+      </div>
+    </div>
+
+    <div class="acc-item">
+      <div class="acc-header"><div class="acc-left"><span class="acc-alpha">D</span><span class="acc-label">Physical Properties Based on IMF Strength</span></div><span class="acc-arrow">▾</span></div>
+      <div class="acc-body">
+        <p>The stronger the IMFs in a substance, the more energy it takes to separate molecules — this affects many measurable properties:</p>
+        <table class="mt">
+          <tr><th>Property</th><th>Stronger IMFs →</th><th>Molecular Explanation</th></tr>
+          <tr>
+            <td><strong>Boiling Point (BP)</strong></td>
+            <td>Higher BP</td>
+            <td>Boiling = molecules escape liquid. Stronger IMFs require more heat energy to separate molecules into gas phase.</td>
+          </tr>
+          <tr>
+            <td><strong>Melting Point (MP)</strong></td>
+            <td>Higher MP</td>
+            <td>Melting = molecules gain enough energy to move past each other. Stronger IMFs in the solid require more energy to break the lattice.</td>
+          </tr>
+          <tr>
+            <td><strong>Vapor Pressure (VP)</strong></td>
+            <td>Lower VP</td>
+            <td>VP = pressure of gas above a liquid at equilibrium. With strong IMFs, fewer molecules have enough energy to escape → less gas → lower pressure. VP and BP are inversely related: higher VP = lower BP.</td>
+          </tr>
+          <tr>
+            <td><strong>Viscosity</strong></td>
+            <td>Higher viscosity</td>
+            <td>Viscosity = resistance to flow. Strong IMFs hold molecules together, making it harder for them to slide past each other. Honey (lots of H-bonds) vs water.</td>
+          </tr>
+          <tr>
+            <td><strong>Surface Tension</strong></td>
+            <td>Higher ST</td>
+            <td>Surface tension = energy needed to increase surface area. Surface molecules are only pulled inward. Stronger IMFs pull harder → stronger "skin" on liquid. Water has very high ST due to H-bonding.</td>
+          </tr>
+          <tr>
+            <td><strong>Evaporation Rate</strong></td>
+            <td>Slower evaporation</td>
+            <td>Fewer molecules have enough KE to overcome IMFs and escape as vapor.</td>
+          </tr>
+          <tr>
+            <td><strong>Heat of Vaporization (ΔHvap)</strong></td>
+            <td>Larger ΔHvap</td>
+            <td>More energy needed to convert liquid to gas when IMFs are stronger.</td>
+          </tr>
+        </table>
+        <div class="callout callout-eg mt">Water vs Ethanol comparison: Water (H-bonds on O with 2 H's) has BP = 100°C and high surface tension. Ethanol (H-bonds but also large nonpolar part) has BP = 78°C and lower surface tension. Both have H-bonding, but water's network is stronger because each water can form up to 4 H-bonds (2 donors, 2 acceptors).</div>
+      </div>
+    </div>
+
+    <div class="acc-item">
+      <div class="acc-header"><div class="acc-left"><span class="acc-alpha">E</span><span class="acc-label">Other Factors That Impact IMF Strength</span></div><span class="acc-arrow">▾</span></div>
+      <div class="acc-body">
+        <div class="grid g3">
+          <div class="card">
+            <div class="card-title">Molecular Size &amp; Molar Mass</div>
+            <p>Larger molecules have more electrons and more surface area → more opportunities for temporary dipoles → stronger LDF.</p>
+            <p class="mt">Example: F₂ BP = −188°C. Cl₂ BP = −34°C. Br₂ BP = +59°C. I₂ BP = +184°C. Same type of molecule, increasing mass → stronger LDF → higher BP.</p>
+          </div>
+          <div class="card">
+            <div class="card-title">Molecular Shape &amp; Surface Area</div>
+            <p>Linear/straight-chain molecules have more surface area in contact with neighbors → stronger LDF. Branched molecules have less contact → weaker LDF.</p>
+            <p class="mt"><strong>Example:</strong> n-pentane (straight) BP = 36°C. Neopentane (very branched, same formula C₅H₁₂) BP = 9°C. Same atoms, different shape, different BP.</p>
+          </div>
+          <div class="card">
+            <div class="card-title">Molecular Polarity</div>
+            <p>Greater electronegativity difference between bonded atoms = stronger permanent dipole = stronger dipole-dipole forces. But shape also matters — a symmetric molecule can have polar bonds but no net dipole (e.g., CCl₄ is nonpolar despite polar C-Cl bonds).</p>
+          </div>
+        </div>
+        <div class="callout callout-mem mt">To predict which molecule has a higher BP: (1) Identify IMF types for each. (2) If same type, compare molecular size. (3) The one with stronger/more IMFs has higher BP. If one has H-bonding and the other doesn't, H-bonder almost always wins (unless the non-H-bonder is much, much larger).</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== TAB 2: PHASES & THERMO ===== -->
+<div class="tab-panel" id="tab-1">
+  <div class="sec-hdr">
+    <div class="sec-dot" style="background:var(--c2)"></div>
+    <span class="sec-num">UNIT 02</span>
+    <span class="sec-title">Phases &amp; Thermochemistry</span>
+  </div>
+  <div class="accordion">
+
+    <div class="acc-item open">
+      <div class="acc-header"><div class="acc-left"><span class="acc-alpha">A</span><span class="acc-label">Phases of Matter</span></div><span class="acc-arrow">▾</span></div>
+      <div class="acc-body">
+        <table>
+          <tr><th>Property</th><th>Solid</th><th>Liquid</th><th>Gas</th></tr>
+          <tr><td>Shape</td><td>Definite</td><td>Takes shape of container</td><td>Fills entire container</td></tr>
+          <tr><td>Volume</td><td>Definite</td><td>Definite</td><td>Fills container (no definite)</td></tr>
+          <tr><td>Particle Arrangement</td><td>Tightly packed, ordered lattice</td><td>Close but disordered, can slide</td><td>Far apart, random motion</td></tr>
+          <tr><td>Particle Motion</td><td>Vibrate in fixed positions</td><td>Slide/tumble past each other</td><td>Move rapidly in all directions</td></tr>
+          <tr><td>IMF Strength</td><td>Very strong</td><td>Moderate</td><td>Negligible</td></tr>
+          <tr><td>Energy</td><td>Lowest KE + PE</td><td>Intermediate</td><td>Highest KE + PE</td></tr>
+          <tr><td>Compressibility</td><td>Essentially none</td><td>Essentially none</td><td>Highly compressible</td></tr>
+        </table>
+        <div class="grid g2 mt">
+          <div class="card">
+            <div class="card-title">Types of Solids</div>
+            <ul class="cl">
+              <li><strong>Crystalline:</strong> Highly ordered, repeating pattern. Sharp, definite melting point. (NaCl, diamond, ice)</li>
+              <li><strong>Amorphous:</strong> No long-range order, randomly arranged. Melt over a range of temperatures. (Glass, rubber, plastic)</li>
+              <li><strong>Ionic:</strong> Hard, brittle, high MP, conduct electricity when molten</li>
+              <li><strong>Molecular:</strong> Soft, low MP, held by IMFs (ice, sugar)</li>
+              <li><strong>Network covalent:</strong> Extremely hard, very high MP (diamond, SiO₂)</li>
+              <li><strong>Metallic:</strong> Malleable, conduct heat/electricity (metals)</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-title">Key Insight: Energy &amp; Phases</div>
+            <p>As you add energy to a substance, particles move faster (KE increases). When enough energy is added, the IMFs can no longer hold particles in their arrangement, and a phase change occurs. The substance goes from solid → liquid → gas.</p>
+            <p class="mt">Removing energy does the reverse: gas → liquid → solid.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="acc-item">
+      <div class="acc-header"><div class="acc-left"><span class="acc-alpha">B</span><span class="acc-label">Phase Changes — In Depth</span></div><span class="acc-arrow">▾</span></div>
+      <div class="acc-body">
+        <table>
+          <tr><th>Phase Change</th><th>Transition</th><th>Energy</th><th>What happens at particle level</th></tr>
+          <tr><td><strong>Melting (Fusion)</strong></td><td>Solid → Liquid</td><td><span class="pill p-amber">Endothermic (+ΔHfus)</span></td><td>Energy added breaks some IMFs, allowing particles to move past each other. Lattice structure breaks down.</td></tr>
+          <tr><td><strong>Freezing</strong></td><td>Liquid → Solid</td><td><span class="pill p-blue">Exothermic (−ΔHfus)</span></td><td>Energy released as IMFs form and particles settle into an ordered lattice.</td></tr>
+          <tr><td><strong>Vaporization</strong></td><td>Liquid → Gas</td><td><span class="pill p-amber">Endothermic (+ΔHvap)</span></td><td>Energy added completely overcomes all IMFs, particles separate and move freely. Takes much more energy than melting.</td></tr>
+          <tr><td><strong>Condensation</strong></td><td>Gas → Liquid</td><td><span class="pill p-blue">Exothermic (−ΔHvap)</span></td><td>Energy released as IMFs form between gas particles, pulling them together into liquid.</td></tr>
+          <tr><td><strong>Sublimation</strong></td><td>Solid → Gas</td><td><span class="pill p-amber">Endothermic (+ΔHsub)</span></td><td>Solid goes directly to gas, skipping liquid phase. ΔHsub = ΔHfus + ΔHvap</td></tr>
+          <tr><td><strong>Deposition</strong></td><td>Gas → Solid</td><td><span class="pill p-blue">Exothermic (−ΔHsub)</span></td><td>Gas particles directly form a solid. Example: frost forming, snow crystals.</td></tr>
+        </table>
+        <div class="callout callout-key mt">Why is ΔHvap always much larger than ΔHfus? Melting only breaks SOME IMFs (particles still touch). Vaporization must break ALL IMFs (particles separate completely). For water: ΔHfus = 6.01 kJ/mol, ΔHvap = 40.7 kJ/mol — vaporization needs ~7× more energy!</div>
+        <div class="callout callout-mem">Memory trick: Going UP (solid → liquid → gas) absorbs energy (endothermic). Going DOWN (gas → liquid → solid) releases energy (exothermic). Think of climbing a hill: going up requires work, going down releases it.</div>
+      </div>
+    </div>
+
+    <div class="acc-item">
+      <div class="acc-header"><div class="acc-left"><span class="acc-alpha">C</span><span class="acc-label">Phase Diagrams — How to Read Them</span></div><span class="acc-arrow">▾</span></div>
+      <div class="acc-body">
+        <div class="grid g2">
+          <div>
+            <h4>Key Points on a Phase Diagram</h4>
+            <ul class="cl">
+              <li><strong>Triple Point:</strong> The ONE specific temperature AND pressure where all three phases (solid, liquid, gas) coexist in equilibrium simultaneously. Below triple point: no liquid phase possible.</li>
+              <li><strong>Critical Point:</strong> The temperature and pressure above which you can no longer distinguish liquid from gas — the substance becomes a supercritical fluid (has properties of both). You cannot liquefy a gas above its critical temperature, no matter how much pressure you apply.</li>
+              <li><strong>Normal Boiling Point:</strong> The temperature at which the liquid-gas line crosses 1 atm. This is the familiar boiling point.</li>
+              <li><strong>Normal Melting Point:</strong> The temperature at which the solid-liquid line crosses 1 atm.</li>
+            </ul>
+            <h4>The Three Boundary Lines</h4>
+            <ul class="cl">
+              <li><strong>Solid-Liquid line (melting curve):</strong> Separates solid and liquid regions. Moving across this line = melting or freezing.</li>
+              <li><strong>Liquid-Gas line (vapor pressure curve):</strong> Separates liquid and gas regions. The boiling point at each pressure.</li>
+              <li><strong>Solid-Gas line (sublimation curve):</strong> Separates solid and gas regions. Substance sublimes along this boundary.</li>
+            </ul>
+          </div>
+          <div>
+            <div class="card">
+              <div class="card-title">Water vs CO₂ — The Critical Difference</div>
+              <p><strong>Water's anomaly:</strong> The solid-liquid line has a NEGATIVE slope (tilts left, toward lower temperature as pressure increases). This means: applying pressure to ice can cause it to melt (at constant temperature). This is because ice is LESS DENSE than liquid water (unusual — most solids are denser than their liquid). Ice floats because hydrogen bonds create an open hexagonal lattice.</p>
+              <p class="mt"><strong>CO₂:</strong> Solid-liquid line has positive slope (normal). At atmospheric pressure (1 atm), CO₂ has no liquid phase — it sublimes at −78.5°C. This is why dry ice goes directly from solid to gas. You need about 5.1 atm to have liquid CO₂.</p>
+            </div>
+            <div class="callout callout-key mt">How to read a phase diagram: Start at a pressure and temperature coordinate. Identify which region you're in (solid, liquid, gas). Moving horizontally at constant pressure = heating/cooling. Moving vertically at constant temperature = pressurizing/decompressing.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="acc-item">
+      <div class="acc-header"><div class="acc-left"><span class="acc-alpha">D</span><span class="acc-label">Heating &amp; Cooling Curves — Full Explanation</span></div><span class="acc-arrow">▾</span></div>
+      <div class="acc-body">
+        <p>A heating curve shows how temperature changes as you continuously add heat to a substance. It has 5 segments, alternating between diagonal and flat:</p>
+        <div class="grid g2">
+          <div>
+            <h4>The 5 Segments (for a heating curve)</h4>
+            <ol class="cl">
+              <li><strong>Diagonal up — Solid heating:</strong> Temperature rises. KE increases (particles vibrate faster). Use q = mcΔT with specific heat of solid. PE constant.</li>
+              <li><strong>Flat — Melting (at MP):</strong> Temperature STAYS CONSTANT at the melting point. All added energy goes into breaking IMFs (PE increases). KE doesn't change (temperature doesn't change). Use q = m × ΔHfus.</li>
+              <li><strong>Diagonal up — Liquid heating:</strong> Temperature rises again. KE increases. Use q = mcΔT with specific heat of liquid. PE constant.</li>
+              <li><strong>Flat — Boiling (at BP):</strong> Temperature constant at boiling point. Energy breaks ALL remaining IMFs. Much longer flat section than melting. Use q = m × ΔHvap.</li>
+              <li><strong>Diagonal up — Gas heating:</strong> Temperature rises. KE increases. Use q = mcΔT with specific heat of gas.</li>
+            </ol>
+          </div>
+          <div>
+            <div class="callout callout-key">
+              <strong>The critical concept:</strong> During a phase change (flat segment), temperature does NOT change because all the energy is being used to break or form IMFs (changing PE), not to speed up particles (changing KE). Two things cannot happen at once — you can't be changing T AND changing phase simultaneously.
+            </div>
+            <div class="card mt">
+              <div class="card-title">Why the boiling plateau is longer</div>
+              <p>The boiling plateau is always much longer than the melting plateau on a heating curve because ΔHvap >> ΔHfus. For water, vaporization requires ~7× more energy than melting. On a graph, more energy = wider plateau (more heat added before T rises again).</p>
+            </div>
+          </div>
+        </div>
+        <div class="worked">
+          <div class="worked-title">📐 Worked Example — Total heat to heat 50g of ice from −20°C to 150°C</div>
+          <div class="step"><strong>Seg 1:</strong> Ice (−20°C → 0°C): q = (50)(2.09)(20) = 2,090 J</div>
+          <div class="step"><strong>Seg 2:</strong> Melting at 0°C: q = (50)(334) = 16,700 J</div>
+          <div class="step"><strong>Seg 3:</strong> Water (0°C → 100°C): q = (50)(4.184)(100) = 20,920 J</div>
+          <div class="step"><strong>Seg 4:</strong> Boiling at 100°C: q = (50)(2260) = 113,000 J</div>
+          <div class="step"><strong>Seg 5:</strong> Steam (100°C → 150°C): q = (50)(2.01)(50) = 5,025 J</div>
+          <div class="step"><strong>Total:</strong> 2,090 + 16,700 + 20,920 + 113,000 + 5,025 = <strong>157,735 J ≈ 158 kJ</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="acc-item">
+      <div class="acc-header"><div class="acc-left"><span class="acc-alpha">E</span><span class="acc-label">Kinetic Energy (KE) vs. Potential Energy (PE)</span></div><span class="acc-arrow">▾</span></div>
+      <div class="acc-body">
+        <div class="grid g2">
+          <div class="card">
+            <div class="card-title">Kinetic Energy (KE)</div>
+            <ul class="cl">
+              <li>KE = energy of motion = how fast particles are moving</li>
+              <li><strong>Temperature is a direct measure of average KE</strong> — higher T = particles moving faster</li>
+              <li>KE changes on the <strong>diagonal segments</strong> of a heating curve (T is rising)</li>
+              <li>KE is CONSTANT on flat segments (T doesn't change, so particles aren't moving faster)</li>
+              <li>All gases at the same temperature have the same average KE, regardless of molar mass</li>
+            </ul>
+            <div class="formula" style="margin-top:10px;">Average KE = (3/2)RT<br><span style="color:var(--muted);font-size:11px;">per mole, R = 8.314 J/mol·K, T in Kelvin</span></div>
+          </div>
+          <div class="card">
+            <div class="card-title">Potential Energy (PE)</div>
+            <ul class="cl">
+              <li>PE = stored energy in the arrangement and intermolecular attractions</li>
+              <li>PE changes on the <strong>flat segments</strong> (phase changes) — energy goes into breaking or forming IMFs</li>
+              <li>PE is CONSTANT on diagonal segments (T rising, no phase change)</li>
+              <li>Gas has highest PE (IMFs all broken). Solid has lowest PE (strong IMFs intact).</li>
+              <li>Breaking IMFs: PE increases (endothermic). Forming IMFs: PE decreases (exothermic).</li>
+            </ul>
+          </div>
+        </div>
+        <div class="callout callout-mem mt">Think of it this way: KE = the speedometer (temperature reads it). PE = the arrangement (how close/organized particles are). When T is changing → KE changing. When phase is changing → PE changing. They take turns, never both at once.</div>
+      </div>
+    </div>
+
+    <div class="acc-item">
+      <div class="acc-header"><div class="acc-left"><span class="acc-alpha">F</span><span class="acc-label">Calorimetry — Complete Guide</span></div><span class="acc-arrow">▾</span></div>
+      <div class="acc-body">
+        <h4>Core Equations</h4>
+        <div class="grid g2">
+          <div class="formula">q = mcΔT<br><span class="fl">Temperature change (diagonal segment)</span>m = mass (grams), c = specific heat (J/g·°C)<br>ΔT = Tf − Ti &nbsp;(positive if heating, negative if cooling)</div>
+          <div class="formula">q = m × ΔH<br><span class="fl">Phase change (flat segment)</span>ΔHfus for melting/freezing<br>ΔHvap for boiling/condensing<br>q is positive if endo, negative if exo</div>
+        </div>
+        <div class="formula">q_system = −q_surroundings<br><span class="fl">Conservation of energy in calorimetry</span>Heat lost by hot object = Heat gained by cold object<br>OR: q_rxn = −q_calorimeter = −m·c·ΔT</div>
+
+        <h4>Key Constants for Water</h4>
+        <table>
+          <tr><th>Quantity</th><th>Value</th><th>When to use</th></tr>
+          <tr><td>Specific heat of liquid water (c)</td><td>4.184 J/g·°C</td><td>Any temperature change of liquid water</td></tr>
+          <tr><td>Specific heat of ice</td><td>2.09 J/g·°C</td><td>Temperature change of solid ice</td></tr>
+          <tr><td>Specific heat of steam</td><td>2.01 J/g·°C</td><td>Temperature change of water vapor</td></tr>
+          <tr><td>ΔHfus (heat of fusion)</td><td>334 J/g or 6.01 kJ/mol</td><td>Melting or freezing at 0°C</td></tr>
+          <tr><td>ΔHvap (heat of vaporization)</td><td>2260 J/g or 40.7 kJ/mol</td><td>Boiling or condensing at 100°C</td></tr>
+        </table>
+
+        <div class="grid g2 mt">
+          <div class="card">
+            <div class="card-title">Coffee Cup Calorimeter</div>
+            <p>Open to atmosphere (constant pressure). Styrofoam cup, thermometer, solution. Measures reactions in solution. q_rxn = −m·c·ΔT (the water absorbs or releases the heat). Used for reactions like dissolution, neutralization.</p>
+          </div>
+          <div class="card">
+            <div class="card-title">Bomb Calorimeter</div>
+            <p>Sealed metal container (constant volume). More accurate. Measures combustion reactions. q_rxn = −C_cal × ΔT where C_cal is the heat capacity of the whole calorimeter (given in J/°C or kJ/°C).</p>
+          </div>
+        </div>
+
+        <div class="worked mt">
+          <div class="worked-title">📐 Worked Example — Mixing hot and cold water</div>
+          <p>100g of water at 80°C is mixed with 200g of water at 20°C. Find final temperature.</p>
+          <div class="step"><strong>Set up:</strong> q_hot = −q_cold (energy lost = energy gained)</div>
+          <div class="step">(100)(4.184)(Tf − 80) = −(200)(4.184)(Tf − 20)</div>
+          <div class="step">100(Tf − 80) = −200(Tf − 20) &nbsp; [4.184 cancels]</div>
+          <div class="step">100Tf − 8000 = −200Tf + 4000</div>
+          <div class="step">300Tf = 12000 → <strong>Tf = 40°C</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="acc-item">
+      <div class="acc-header"><div class="acc-left"><span class="acc-alpha">G</span><span class="acc-label">Hess's Law — Complete Guide</span></div><span class="acc-arrow">▾</span></div>
+      <div class="acc-body">
+        <div class="callout callout-key">Hess's Law: Enthalpy (ΔH) is a STATE FUNCTION — it depends only on the initial and final states, not the path taken to get there. This means you can add and subtract chemical equations (and their ΔH values) to find the ΔH of a target reaction, even if it can't be measured directly.</div>
+
+        <h4>Three Rules for Manipulating Reactions</h4>
+        <div class="grid g3">
+          <div class="card">
+            <div class="card-title">Rule 1: Reverse a Reaction</div>
+            <p>If you flip a reaction (write products as reactants and vice versa), you must <strong>flip the sign of ΔH</strong>.</p>
+            <div class="formula" style="font-size:12px;">A + B → C, ΔH = −100 kJ<br>C → A + B, ΔH = +100 kJ</div>
+          </div>
+          <div class="card">
+            <div class="card-title">Rule 2: Multiply by a Factor</div>
+            <p>If you multiply all coefficients by n, multiply ΔH by the same n.</p>
+            <div class="formula" style="font-size:12px;">A + B → C, ΔH = −100 kJ<br>2A + 2B → 2C, ΔH = −200 kJ</div>
+          </div>
+          <div class="card">
+            <div class="card-title">Rule 3: Add Reactions</div>
+            <p>Add the equations. Cancel species that appear on both sides. Add the ΔH values.</p>
+            <div class="formula" style="font-size:12px;">ΔH_total = ΔH₁ + ΔH₂ + ΔH₃</div>
+          </div>
+        </div>
+
+        <div class="formula mt">ΔH°rxn = Σ ΔH°f(products) − Σ ΔH°f(reactants)<br><span class="fl">Standard Enthalpy of Reaction using standard enthalpies of formation</span>ΔH°f of any pure element in its standard state = 0 (e.g., O₂(g), Fe(s), C(graphite))</div>
+
+        <div class="worked mt">
+          <div class="worked-title">📐 Worked Example — Find ΔH for: C(s) + ½O₂(g) → CO(g)</div>
+          <p>Given reactions:</p>
+          <div class="step">(1) C(s) + O₂(g) → CO₂(g), ΔH₁ = −393.5 kJ</div>
+          <div class="step">(2) CO(g) + ½O₂(g) → CO₂(g), ΔH₂ = −283.0 kJ</div>
+          <p class="mt">Strategy: Target has C(s) as reactant (keep rxn 1 as is). Target has CO(g) as product (reverse rxn 2, flip sign).</p>
+          <div class="step"><strong>Keep (1):</strong> C(s) + O₂(g) → CO₂(g), ΔH = −393.5 kJ</div>
+          <div class="step"><strong>Reverse (2):</strong> CO₂(g) → CO(g) + ½O₂(g), ΔH = +283.0 kJ</div>
+          <div class="step"><strong>Add:</strong> C(s) + O₂(g) + CO₂(g) → CO₂(g) + CO(g) + ½O₂(g)</div>
+          <div class="step"><strong>Cancel CO₂ and ½O₂:</strong> C(s) + ½O₂(g) → CO(g)</div>
+          <div class="step"><strong>ΔH = −393.5 + 283.0 = −110.5 kJ ✓</strong></div>
+        </div>
+        <div class="callout callout-warn mt">Common mistakes: Forgetting to flip the sign when you reverse. Forgetting to multiply ΔH when you scale coefficients. Not cancelling all species that appear on both sides before adding ΔH values.</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== TAB 3: GASES ===== -->
+<div class="tab-panel" id="tab-2">
+  <div class="sec-hdr">
+    <div class="sec-dot" style="background:var(--c3)"></div>
+    <span class="sec-num">UNIT 03</span>
+    <span class="sec-title">Gases &amp; Kinetic Molecular Theory</span>
+  </div>
+  <div class="accordion">
+
+    <div class="acc-item open">
+      <div class="acc-header"><div class="acc-left"><span class="acc-alpha">A</span><span class="acc-label">Pressure &amp; Temperature Conversions</span></div><span class="acc-arrow">▾</span></div>
+      <div class="acc-body">
+        <div class="grid g2">
+          <div>
+            <div class="formula">
+              <span class="fl">Pressure — All equivalent to each other</span>
+              1 atm = 101.325 kPa = 760 mmHg = 760 torr<br>
+              1 bar ≈ 0.987 atm &nbsp;(sometimes used)<br>
+              <span style="color:var(--muted);font-size:12px;">Most problems use atm. Always check your R value matches your pressure unit.</span>
+            </div>
+            <div class="formula">
+              <span class="fl">Temperature</span>
+              K = °C + 273.15<br>
+              °C = K − 273.15<br>
+              ΔT in °C = ΔT in K (differences are the same)<br>
+              <span style="color:var(--muted);font-size:12px;color:#c03b3b;">⚠ ALWAYS convert to Kelvin for gas law calculations!</span>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title">Standard Conditions</div>
+            <ul class="cl">
+              <li><strong>STP (Standard Temp &amp; Pressure):</strong> 0°C (273.15 K) and 1 atm. One mole of ideal gas = 22.4 L at STP.</li>
+              <li><strong>Standard State (thermochemistry):</strong> 25°C (298 K) and 1 atm. This is different from STP!</li>
+              <li><strong>Room temperature:</strong> ~25°C (298 K)</li>
+            </ul>
+            <div class="callout callout-warn mt">The most common mistake on gas law exams: using Celsius instead of Kelvin. ALWAYS convert. 25°C is NOT 25 K — it's 298 K. A temperature of 0°C is 273 K, not 0 K.</div>
+          </div>
+        </div>
+        <div class="worked mt">
+          <div class="worked-title">📐 Conversion practice</div>
+          <div class="step">Convert 2.5 atm to kPa: 2.5 × 101.325 = <strong>253.3 kPa</strong></div>
+          <div class="step">Convert 380 mmHg to atm: 380 / 760 = <strong>0.500 atm</strong></div>
+          <div class="step">Convert 37°C to K: 37 + 273 = <strong>310 K</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="acc-item">
+      <div class="acc-header"><div class="acc-left"><span class="acc-alpha">B</span><span class="acc-label">Kinetic Molecular Theory — All 5 Postulates Explained</span></div><span class="acc-arrow">▾</span></div>
+      <div class="acc-body">
+        <p>KMT is a model that describes how an ideal gas behaves at the molecular level. It makes 5 assumptions:</p>
+        <table class="mt">
+          <tr><th>#</th><th>Postulate</th><th>What it means / implication</th></tr>
+          <tr>
+            <td>1</td>
+            <td>Gas particles have <strong>negligible volume</strong> compared to the container</td>
+            <td>The actual space taken up by the gas molecules themselves is tiny compared to the empty space in the container. We treat them as point masses. (Real gases violate this at high pressure.)</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>Particles are in constant, random, straight-line motion</td>
+            <td>Gas particles move in straight lines until they collide with another particle or the container wall. This constant motion is what creates pressure.</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td><strong>No attractive or repulsive forces</strong> between gas particles</td>
+            <td>Ideal gas particles don't interact with each other at all between collisions. They don't attract or repel. (Real gases violate this — they have IMFs, especially at low temperature.)</td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>Collisions are <strong>perfectly elastic</strong></td>
+            <td>When gas particles collide with each other or the container walls, no energy is lost. Total KE of the system is conserved. (Real collisions lose a tiny amount to heat.)</td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td>Average KE is <strong>directly proportional to absolute temperature</strong></td>
+            <td>KE_avg = (3/2)RT. Double the Kelvin temperature = double the average KE. This is why temperature MUST be in Kelvin. Also: all gases at the same T have the same average KE, regardless of molar mass. (Lighter gas particles move faster to achieve the same KE.)</td>
+          </tr>
+        </table>
+        <div class="grid g2 mt">
+          <div class="card">
+            <div class="card-title">Real vs. Ideal Gases</div>
+            <p>Real gases deviate from ideal behavior when:</p>
+            <ul class="cl">
+              <li><strong>High pressure:</strong> Particles are forced close together, so their own volume is no longer negligible (violates postulate 1)</li>
+              <li><strong>Low temperature:</strong> Particles move slowly enough that IMFs become significant (violates postulate 3)</li>
+            </ul>
+            <p class="mt">Real gases behave most ideally at <strong>low pressure + high temperature</strong> (particles far apart, moving fast).</p>
+          </div>
+          <div class="card">
+            <div class="card-title">Effusion &amp; Diffusion (Graham's Law)</div>
+            <p><strong>Diffusion:</strong> Gradual mixing of gases. <strong>Effusion:</strong> Gas escaping through a tiny hole into vacuum.</p>
+            <p class="mt">Graham's Law: Lighter gases move faster (higher speed at same KE) → effuse/diffuse faster.</p>
+            <div class="formula" style="font-size:12px;">Rate₁/Rate₂ = √(M₂/M₁)<br><span style="color:var(--muted);font-size:11px;">M = molar mass. Lighter gas (smaller M) has faster rate.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="acc-item">
+      <div class="acc-header"><div class="acc-left"><span class="acc-alpha">C</span><span class="acc-label">Gas Laws — Every Relationship Explained</span></div><span class="acc-arrow">▾</span></div>
+      <div class="acc-body">
+        <table>
+          <tr><th>Law</th><th>Variables</th><th>Relationship</th><th>Formula</th><th>Held Constant</th><th>Real-life example</th></tr>
+          <tr>
+            <td><strong>Boyle's Law</strong></td>
+            <td>P &amp; V</td>
+            <td>Inverse (P↑ → V↓)</td>
+            <td>P₁V₁ = P₂V₂</td>
+            <td>T, n</td>
+            <td>Squeeze a balloon: volume decreases, pressure inside increases</td>
+          </tr>
+          <tr>
+            <td><strong>Charles's Law</strong></td>
+            <td>V &amp; T</td>
+            <td>Direct (T↑ → V↑)</td>
+            <td>V₁/T₁ = V₂/T₂</td>
+            <td>P, n</td>
+            <td>Balloon shrinks in cold weather, expands in heat</td>
+          </tr>
+          <tr>
+            <td><strong>Gay-Lussac's Law</strong></td>
+            <td>P &amp; T</td>
+            <td>Direct (T↑ → P↑)</td>
+            <td>P₁/T₁ = P₂/T₂</td>
+            <td>V, n</td>
+            <td>Tire pressure increases on a hot day; aerosol can warning: don't heat</td>
+          </tr>
+          <tr>
+            <td><strong>Combined Gas Law</strong></td>
+            <td>P, V, T</td>
+            <td>Combines above three</td>
+            <td>P₁V₁/T₁ = P₂V₂/T₂</td>
+            <td>n only</td>
+            <td>Use when two of P,V,T change simultaneously</td>
+          </tr>
+          <tr>
+            <td><strong>Avogadro's Law</strong></td>
+            <td>V &amp; n</td>
+            <td>Direct (n↑ → V↑)</td>
+            <td>V₁/n₁ = V₂/n₂</td>
+            <td>T, P</td>
+            <td>Inflating a balloon: adding more gas increases volume</td>
+          </tr>
+          <tr>
+            <td><strong>Dalton's Law</strong></td>
+            <td>P_total, P_partial</td>
+            <td>Additive</td>
+            <td>P_total = P₁ + P₂ + P₃...</td>
+            <td>—</td>
+            <td>Air pressure = P(N₂) + P(O₂) + P(Ar) + P(CO₂) + ...</td>
+          </tr>
+        </table>
+        <div class="callout callout-key mt">Why Boyle's Law works: If you compress gas (↓V), particles hit the walls more often → pressure increases. This comes from KMT postulate 2 (constant motion). KMT explains every gas law!</div>
+        <div class="callout callout-warn">Dalton's Law — collecting gas over water: If you collect gas over water (displacement), the gas you collect is mixed with water vapor. You must subtract the vapor pressure of water: P_gas = P_total − P_H₂O. Water vapor pressure is given in a table for each temperature.</div>
+        <div class="worked mt">
+          <div class="worked-title">📐 Worked Example — Combined Gas Law</div>
+          <p>A gas at 2.0 atm, 3.0 L, 300 K is compressed to 1.5 L and cooled to 250 K. Find new pressure.</p>
+          <div class="step">P₁V₁/T₁ = P₂V₂/T₂</div>
+          <div class="step">(2.0)(3.0)/300 = P₂(1.5)/250</div>
+          <div class="step">0.0200 = P₂(0.006)</div>
+          <div class="step"><strong>P₂ = 0.0200/0.006 = 3.33 atm</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="acc-item">
+      <div class="acc-header"><div class="acc-left"><span class="acc-alpha">D</span><span class="acc-label">Ideal Gas Law — Full Guide</span></div><span class="acc-arrow">▾</span></div>
+      <div class="acc-body">
+        <div class="formula" style="font-size:17px;text-align:center;letter-spacing:2px;">PV = nRT</div>
+        <table class="mt">
+          <tr><th>Variable</th><th>Meaning</th><th>Required Unit</th></tr>
+          <tr><td><strong>P</strong></td><td>Pressure</td><td>atm (when using R = 0.08206)</td></tr>
+          <tr><td><strong>V</strong></td><td>Volume</td><td>Liters (L)</td></tr>
+          <tr><td><strong>n</strong></td><td>Moles of gas</td><td>mol</td></tr>
+          <tr><td><strong>R</strong></td><td>Ideal gas constant</td><td>0.08206 L·atm/mol·K (for pressure in atm) OR 8.314 J/mol·K (for energy)</td></tr>
+          <tr><td><strong>T</strong></td><td>Temperature</td><td>Kelvin ONLY — always convert!</td></tr>
+        </table>
+
+        <h4>Derived Formulas from IGL</h4>
+        <div class="grid g2 mt">
+          <div class="formula">n = PV/RT<br><span class="fl">Find moles of a gas</span>Rearranged IGL. Plug in P (atm), V (L), T (K).</div>
+          <div class="formula">M = mRT/PV<br><span class="fl">Find molar mass of unknown gas</span>m = mass in grams. Useful for identifying a gas.</div>
+          <div class="formula">d = PM/(RT)<br><span class="fl">Density of a gas</span>d in g/L, M = molar mass (g/mol). More massive gases are denser at same T and P.</div>
+          <div class="formula">PV = (m/M)RT<br><span class="fl">IGL using mass instead of moles</span>Derived from n = m/M. Useful when given grams not moles.</div>
+        </div>
+
+        <div class="worked mt">
+          <div class="worked-title">📐 Worked Example 1 — Basic IGL</div>
+          <p>How many moles of N₂ are in a 5.0 L tank at 10.0 atm and 25°C?</p>
+          <div class="step">T = 25 + 273 = 298 K</div>
+          <div class="step">n = PV/RT = (10.0)(5.0) / (0.08206)(298) = 50.0 / 24.45 = <strong>2.05 mol</strong></div>
+        </div>
+        <div class="worked">
+          <div class="worked-title">📐 Worked Example 2 — Finding Molar Mass</div>
+          <p>A 0.250 g sample of unknown gas occupies 0.125 L at 1.00 atm and 20°C. Identify it.</p>
+          <div class="step">T = 293 K. M = mRT/PV = (0.250)(0.08206)(293) / (1.00)(0.125)</div>
+          <div class="step">M = 6.005 / 0.125 = <strong>48.0 g/mol → SO (sulfur monoxide) or O₃ (ozone)</strong></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== TAB 4: SOLUTIONS ===== -->
+<div class="tab-panel" id="tab-3">
+  <div class="sec-hdr">
+    <div class="sec-dot" style="background:var(--c4)"></div>
+    <span class="sec-num">UNIT 04</span>
+    <span class="sec-title">Solutions</span>
+  </div>
+  <div class="accordion">
+
+    <div class="acc-item open">
+      <div class="acc-header"><div class="acc-left"><span class="acc-alpha">A</span><span class="acc-label">Properties of Solutions</span></div><span class="acc-arrow">▾</span></div>
+      <div class="acc-body">
+        <div class="callout callout-key">A solution is a homogeneous mixture — meaning the composition is uniform throughout at the molecular level. You cannot separate the components by filtering. It can be liquid (most common), gas (air), or even solid (alloys like brass).</div>
+        <div class="grid g2 mt">
+          <div>
+            <h4>Key Terms</h4>
+            <ul class="cl">
+              <li><strong>Solute:</strong> The substance being dissolved. Present in smaller amount. Can be solid, liquid, or gas.</li>
+              <li><strong>Solvent:</strong> The substance doing the dissolving. Present in larger amount. "The thing the solute dissolves into."</li>
+              <li><strong>Aqueous solution:</strong> Water is the solvent (most important in chemistry)</li>
+            </ul>
+            <h4 class="mt">The "Like Dissolves Like" Principle</h4>
+            <ul class="cl">
+              <li>Polar solvents dissolve polar and ionic solutes (water dissolves NaCl, HCl, glucose)</li>
+              <li>Nonpolar solvents dissolve nonpolar solutes (hexane dissolves grease, wax)</li>
+              <li>Ionic solutes dissolve in polar solvents because ion-dipole forces are strong enough to overcome the ionic lattice</li>
+            </ul>
+          </div>
+          <div>
+            <div class="card">
+              <div class="card-title">Electrolytes vs Non-electrolytes</div>
+              <ul class="cl">
+                <li><strong>Electrolyte:</strong> Dissolves into ions → conducts electricity in solution</li>
+                <li><strong>Strong electrolyte:</strong> Completely dissociates into ions. Strong acids, strong bases, and most ionic salts. (NaCl → Na⁺ + Cl⁻, 100%)</li>
+                <li><strong>Weak electrolyte:</strong> Partially dissociates. Weak acids, weak bases. (CH₃COOH ⇌ H⁺ + CH₃COO⁻, only a few percent)</li>
+                <li><strong>Non-electrolyte:</strong> Doesn't form ions. No conductivity. (Sugar, ethanol, urea dissolve as whole molecules.)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <h4 class="mt">How Ionic Compounds Dissolve (Solvation)</h4>
+        <p>When NaCl dissolves in water: (1) Water molecules surround Na⁺ ions — oxygen (δ−) points toward Na⁺. (2) Water molecules surround Cl⁻ ions — hydrogen (δ+) points toward Cl⁻. (3) Ion-dipole forces between ions and water molecules overcome the ionic lattice energy, pulling the ions away. (4) This process is called <strong>hydration</strong> (or solvation in general solvents). It releases energy (ΔHhyd is negative). Whether overall dissolution is endo- or exothermic depends on whether lattice energy or hydration energy is larger.</p>
+      </div>
+    </div>
+
+    <div class="acc-item">
+      <div class="acc-header"><div class="acc-left"><span class="acc-alpha">B</span><span class="acc-label">Factors Affecting Dissolution Rate &amp; Solubility</span></div><span class="acc-arrow">▾</span></div>
+      <div class="acc-body">
+        <div class="callout callout-key">Critical distinction: RATE of dissolution (how fast it dissolves) is different from SOLUBILITY (how much can dissolve at equilibrium). Stirring and surface area only affect rate. Temperature and pressure can affect actual solubility.</div>
+        <table class="mt">
+          <tr><th>Factor</th><th>Effect on Rate</th><th>Effect on Solubility</th><th>Why</th></tr>
+          <tr>
+            <td><strong>Stirring / Agitation</strong></td>
+            <td>↑ Faster dissolving</td>
+            <td>No effect</td>
+            <td>Moves dissolved particles away from solute surface, exposing fresh solvent constantly. Doesn't change the max amount that can dissolve.</td>
+          </tr>
+          <tr>
+            <td><strong>Temperature</strong></td>
+            <td>↑ Faster dissolving</td>
+            <td>↑ Solubility for most solids; ↓ for gases</td>
+            <td>Higher T gives particles more KE to overcome IMFs and move into solution. For gases: higher T gives dissolved gas molecules more energy to escape back into gas phase (Henry's Law).</td>
+          </tr>
+          <tr>
+            <td><strong>Surface Area</strong></td>
+            <td>↑ Faster dissolving (crushing/grinding)</td>
+            <td>No effect</td>
+            <td>More surface area = more contact between solute and solvent = faster dissolving. But total amount that dissolves is the same.</td>
+          </tr>
+          <tr>
+            <td><strong>Pressure</strong></td>
+            <td>Minor effect</td>
+            <td>↑ for gases (Henry's Law); No effect on solids/liquids</td>
+            <td>Higher pressure forces more gas molecules into contact with liquid surface, increasing dissolving. Doesn't affect solid solubility meaningfully.</td>
+          </tr>
+          <tr>
+            <td><strong>Nature of solute/solvent</strong></td>
+            <td>Varies</td>
+            <td>Major effect — "like dissolves like"</td>
+            <td>Polarity match between solute and solvent is the primary determinant of whether dissolution will occur at all.</td>
+          </tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="acc-item">
+      <div class="acc-header"><div class="acc-left"><span class="acc-alpha">C</span><span class="acc-label">Solubility — Saturated, Unsaturated, Supersaturated</span></div><span class="acc-arrow">▾</span></div>
+      <div class="acc-body">
+        <div class="grid g3">
+          <div class="card">
+            <div class="card-title" style="color:var(--c3)">Unsaturated</div>
+            <p>Less solute dissolved than the maximum possible at that temperature. Could dissolve more. The solution is "hungry" for more solute.</p>
+            <p class="mt"><em>On a solubility graph:</em> Point is below the curve.</p>
+          </div>
+          <div class="card">
+            <div class="card-title" style="color:var(--c2)">Saturated</div>
+            <p>Maximum amount of solute dissolved at that temperature. Equilibrium: dissolving and crystallizing happen at equal rates. Adding more solute = it just sits undissolved.</p>
+            <p class="mt"><em>On a solubility graph:</em> Point is on the curve.</p>
+          </div>
+          <div class="card">
+            <div class="card-title" style="color:var(--c5)">Supersaturated</div>
+            <p>More dissolved than the maximum (unstable state). Created by dissolving at high temperature, then cooling slowly without disturbing. Adding a seed crystal or disturbance causes rapid crystallization.</p>
+            <p class="mt"><em>On a solubility graph:</em> Point is above the curve.</p>
+          </div>
+        </div>
+        <div class="formula mt">Henry's Law: S = kH × P<br><span class="fl">Solubility of a gas in a liquid</span>S = solubility (mol/L or g/L), kH = Henry's constant (depends on gas and solvent), P = partial pressure of gas above solution</div>
+        <div class="callout callout-eg mt">Example: Carbonated drinks are bottled under high CO₂ pressure → CO₂ is very soluble. When you open the bottle, pressure drops → CO₂ solubility drops → it escapes (fizzing). Same principle: soda going flat.</div>
+        <h4>Reading Solubility Curves</h4>
+        <ul class="cl">
+          <li>X-axis = temperature, Y-axis = solubility (g per 100 g water)</li>
+          <li>The curve shows how much solute can dissolve at each temperature (= saturated solution)</li>
+          <li>Points above the curve = supersaturated; below = unsaturated</li>
+          <li>Most solids: solubility increases with temperature. Gases: opposite.</li>
+          <li>To find how much solute crystallizes out: find difference in solubility between two temperatures × amount of solvent</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="acc-item">
+      <div class="acc-header"><div class="acc-left"><span class="acc-alpha">D</span><span class="acc-label">Concentration Units — All Types</span></div><span class="acc-arrow">▾</span></div>
+      <div class="acc-body">
+        <table>
+          <tr><th>Unit</th><th>Definition</th><th>Formula</th><th>Notes</th></tr>
+          <tr>
+            <td><strong>Molarity (M)</strong></td>
+            <td>Moles of solute per liter of solution</td>
+            <td>M = mol solute / L solution</td>
+            <td>Most common unit. Temperature-dependent (volume changes with T). "mol/L" or "M".</td>
+          </tr>
+          <tr>
+            <td><strong>Molality (m)</strong></td>
+            <td>Moles of solute per kilogram of solvent</td>
+            <td>m = mol solute / kg solvent</td>
+            <td>Temperature-independent (mass doesn't change with T). Used for colligative properties (BP elevation, FP depression).</td>
+          </tr>
+          <tr>
+            <td><strong>Mass Percent (% m/m)</strong></td>
+            <td>Mass of solute / mass of solution × 100</td>
+            <td>(g solute / g solution) × 100%</td>
+            <td>Simple ratio. No moles needed. Common in industry.</td>
+          </tr>
+          <tr>
+            <td><strong>Mole Fraction (χ)</strong></td>
+            <td>Moles of one component / total moles all components</td>
+            <td>χA = nA / (nA + nB + nC...)</td>
+            <td>Dimensionless. All mole fractions must sum to 1. Used in gas mixtures and Raoult's Law.</td>
+          </tr>
+          <tr>
+            <td><strong>Parts per million (ppm)</strong></td>
+            <td>mg solute per kg solution (or mg/L for dilute aq)</td>
+            <td>ppm = (g solute / g solution) × 10⁶</td>
+            <td>Used for very dilute solutions (trace contaminants, water quality).</td>
+          </tr>
+        </table>
+        <div class="worked mt">
+          <div class="worked-title">📐 Worked Examples</div>
+          <div class="step"><strong>Molarity:</strong> Dissolve 58.5 g NaCl (MM = 58.5 g/mol) in water to make 500 mL solution. M = (1.00 mol) / (0.500 L) = <strong>2.00 M</strong></div>
+          <div class="step"><strong>Molality:</strong> Dissolve 58.5 g NaCl in 500 g of water. m = (1.00 mol) / (0.500 kg) = <strong>2.00 m</strong></div>
+          <div class="step"><strong>Finding moles from molarity:</strong> How many moles in 250 mL of 0.4 M HCl? n = M × V = 0.4 × 0.250 = <strong>0.100 mol</strong></div>
+        </div>
+        <div class="callout callout-key mt">The most important relationship: n = M × V. You will use this constantly. Volume must be in liters. Rearranged: M = n/V and V = n/M.</div>
+      </div>
+    </div>
+
+    <div class="acc-item">
+      <div class="acc-header"><div class="acc-left"><span class="acc-alpha">E</span><span class="acc-label">Dilutions</span></div><span class="acc-arrow">▾</span></div>
+      <div class="acc-body">
+        <div class="formula" style="font-size:17px;text-align:center;letter-spacing:1px;">M₁V₁ = M₂V₂</div>
+        <p class="mt">This works because moles of solute are conserved — you're only adding solvent, not more solute. M₁V₁ = moles before = moles after = M₂V₂.</p>
+        <ul class="cl mt">
+          <li><strong>M₁</strong> = concentrated (initial) molarity; <strong>V₁</strong> = volume of concentrated solution you take</li>
+          <li><strong>M₂</strong> = dilute (final) molarity; <strong>V₂</strong> = total final volume of diluted solution</li>
+          <li>V₂ = V₁ + volume of solvent added (but usually just V₂ is the total final volume)</li>
+          <li>Units of V must match on both sides (both mL or both L — just be consistent)</li>
+        </ul>
+        <div class="grid g2 mt">
+          <div class="worked">
+            <div class="worked-title">📐 Example 1</div>
+            <p>Make 500 mL of 0.10 M HCl from 12.0 M stock.</p>
+            <div class="step">M₁V₁ = M₂V₂</div>
+            <div class="step">(12.0)(V₁) = (0.10)(500 mL)</div>
+            <div class="step">V₁ = 50 / 12.0 = <strong>4.17 mL</strong></div>
+            <div class="step">Take 4.17 mL of 12.0 M HCl, add water to reach 500 mL total.</div>
+          </div>
+          <div class="worked">
+            <div class="worked-title">📐 Example 2</div>
+            <p>25 mL of 3.0 M NaOH is diluted to 150 mL. Find new concentration.</p>
+            <div class="step">M₂ = M₁V₁/V₂ = (3.0)(25) / 150 = <strong>0.50 M</strong></div>
+          </div>
+        </div>
+        <div class="callout callout-warn mt">⚠️ Lab safety: When diluting concentrated acids (especially H₂SO₄), ALWAYS add acid to water — never water to acid. Dilution of concentrated H₂SO₄ is highly exothermic. Adding water to acid can cause violent boiling and spattering of acid. "Do as you oughta — add acid to water."</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== TAB 5: ACIDS & BASES ===== -->
+<div class="tab-panel" id="tab-4">
+  <div class="sec-hdr">
+    <div class="sec-dot" style="background:var(--c5)"></div>
+    <span class="sec-num">UNIT 05</span>
+    <span class="sec-title">Acids &amp; Bases</span>
+  </div>
+  <div class="accordion">
+
+    <div class="acc-item open">
+      <div class="acc-header"><div class="acc-left"><span class="acc-alpha">A</span><span class="acc-label">Definitions — Three Theories</span></div><span class="acc-arrow">▾</span></div>
+      <div class="acc-body">
+        <table>
+          <tr><th>Theory</th><th>Acid Definition</th><th>Base Definition</th><th>Scope &amp; Limitations</th></tr>
+          <tr>
+            <td><strong>Arrhenius</strong></td>
+            <td>Produces H⁺ (or H₃O⁺) when dissolved in water</td>
+            <td>Produces OH⁻ when dissolved in water</td>
+            <td>Narrowest — only applies to aqueous solutions. HCl (acid), NaOH (base). Can't explain bases like NH₃ that don't contain OH.</td>
+          </tr>
+          <tr>
+            <td><strong>Brønsted-Lowry</strong></td>
+            <td>A proton (H⁺) donor — gives up H⁺ in a reaction</td>
+            <td>A proton (H⁺) acceptor — receives H⁺ in a reaction</td>
+            <td>Broader — works in any solvent or even gas phase. Explains NH₃ as a base (accepts H⁺ → forms NH₄⁺). Most commonly used for Honors chemistry.</td>
+          </tr>
+          <tr>
+            <td><strong>Lewis</strong></td>
+            <td>An electron pair acceptor</td>
+            <td>An electron pair donor</td>
+            <td>Most general — includes reactions that don't involve H⁺ at all. BF₃ is a Lewis acid (accepts electrons from NH₃). Explains many reactions in organic and inorganic chemistry.</td>
+          </tr>
+        </table>
+        <div class="callout callout-mem mt">Every Arrhenius acid/base is also a Brønsted-Lowry acid/base. Every Brønsted-Lowry is also a Lewis acid/base. Lewis is the most inclusive. Think of it as three concentric circles.</div>
+        <div class="callout callout-eg">NH₃ as a Brønsted-Lowry base: NH₃ + H₂O → NH₄⁺ + OH⁻. NH₃ accepts an H⁺ from water (making water the acid). NH₃ has no OH⁻ to donate, so it can't be an Arrhenius base — but it IS a Brønsted-Lowry base.</div>
+      </div>
+    </div>
+
+    <div class="acc-item">
+      <div class="acc-header"><div class="acc-left"><span class="acc-alpha">B</span><span class="acc-label">Properties of Acids &amp; Bases</span></div><span class="acc-arrow">▾</span></div>
+      <div class="acc-body">
+        <div class="grid g2">
+          <div>
+            <div class="card">
+              <div class="card-title">Acids</div>
+              <ul class="cl">
+                <li>Sour taste (citric acid, acetic acid in vinegar)</li>
+                <li>pH &lt; 7</li>
+                <li>Turn blue litmus paper <strong>red</strong></li>
+                <li>React with active metals to produce H₂ gas: Zn + 2HCl → ZnCl₂ + H₂</li>
+                <li>React with carbonates → CO₂ + water + salt</li>
+                <li>Conduct electricity (if electrolyte)</li>
+                <li>Corrosive to skin and tissue</li>
+              </ul>
+            </div>
+            <div class="card mt">
+              <div class="card-title">Strong Acids — Memorize All 6</div>
+              <div class="formula" style="font-size:13px;">HCl &nbsp; HBr &nbsp; HI &nbsp; HNO₃ &nbsp; H₂SO₄ &nbsp; HClO₄<br><span style="color:var(--muted);font-size:11px;">These completely dissociate in water: 100% ionization</span></div>
+              <p class="mt" style="font-size:12.5px;">Every other acid is a weak acid — partially ionizes (equilibrium). Examples: CH₃COOH (acetic), H₂CO₃ (carbonic), HF (hydrofluoric), H₃PO₄ (phosphoric).</p>
+            </div>
+          </div>
+          <div>
+            <div class="card">
+              <div class="card-title">Bases</div>
+              <ul class="cl">
+                <li>Bitter taste (baking soda, coffee)</li>
+                <li>pH &gt; 7</li>
+                <li>Turn red litmus paper <strong>blue</strong></li>
+                <li>Slippery/soapy feel (breaking down proteins on skin)</li>
+                <li>Conduct electricity</li>
+                <li>Neutralize acids to form salt + water</li>
+              </ul>
+            </div>
+            <div class="card mt">
+              <div class="card-title">Strong Bases — Memorize</div>
+              <div class="formula" style="font-size:12.5px;">Group 1 hydroxides:<br>LiOH, NaOH, KOH, RbOH, CsOH<br><br>Heavy Group 2 hydroxides:<br>Ca(OH)₂, Sr(OH)₂, Ba(OH)₂<br><span style="color:var(--muted);font-size:11px;">Mg(OH)₂ is only slightly soluble — sometimes listed as weak</span></div>
+              <p class="mt" style="font-size:12.5px;">Every other base is weak: NH₃, amines, etc.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="acc-item">
+      <div class="acc-header"><div class="acc-left"><span class="acc-alpha">C</span><span class="acc-label">Neutralization Reactions</span></div><span class="acc-arrow">▾</span></div>
+      <div class="acc-body">
+        <div class="formula">Acid + Base → Salt + Water<br><span class="fl">General Neutralization</span></div>
+        <h4>Types of Neutralization Outcomes</h4>
+        <table>
+          <tr><th>Acid + Base Combination</th><th>pH at Equivalence Point</th><th>Why</th></tr>
+          <tr><td>Strong acid + Strong base</td><td>pH = 7 (neutral)</td><td>Salt formed is neutral (e.g., NaCl). Neither ion reacts with water.</td></tr>
+          <tr><td>Strong acid + Weak base</td><td>pH &lt; 7 (acidic)</td><td>Conjugate acid of the weak base hydrolyzes in water → produces H⁺</td></tr>
+          <tr><td>Weak acid + Strong base</td><td>pH &gt; 7 (basic)</td><td>Conjugate base of the weak acid hydrolyzes in water → produces OH⁻</td></tr>
+        </table>
+        <div class="grid g2 mt">
+          <div class="worked">
+            <div class="worked-title">📐 Molecular, Complete Ionic, Net Ionic</div>
+            <p>HCl(aq) + NaOH(aq) → NaCl(aq) + H₂O(l)</p>
+            <div class="step"><strong>Molecular equation:</strong> As written above</div>
+            <div class="step"><strong>Complete ionic:</strong> H⁺ + Cl⁻ + Na⁺ + OH⁻ → Na⁺ + Cl⁻ + H₂O</div>
+            <div class="step"><strong>Cancel spectators (Na⁺, Cl⁻):</strong></div>
+            <div class="step"><strong>Net ionic:</strong> H⁺(aq) + OH⁻(aq) → H₂O(l)</div>
+            <p class="mt" style="font-size:12px;color:var(--muted);">This same net ionic equation applies to ANY strong acid + strong base neutralization.</p>
+          </div>
+          <div class="card">
+            <div class="card-title">Spectator Ions</div>
+            <p>Spectator ions are ions that don't participate in the actual reaction — they appear on both sides and cancel out. In NaCl(aq) above, Na⁺ and Cl⁻ are spectators because NaCl is a soluble ionic compound (completely dissociated).</p>
+            <p class="mt"><strong>When to NOT dissociate:</strong> Weak acids/bases (write as molecules), pure solids, and pure liquids are written as whole formulas.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="acc-item">
+      <div class="acc-header"><div class="acc-left"><span class="acc-alpha">D</span><span class="acc-label">pH Calculations — Complete Guide</span></div><span class="acc-arrow">▾</span></div>
+      <div class="acc-body">
+        <div class="grid g2">
+          <div>
+            <div class="formula">
+              <span class="fl">Core Equations — Memorize These</span>
+              pH = −log[H⁺] &nbsp;&nbsp; [H⁺] = 10^(−pH)<br>
+              pOH = −log[OH⁻] &nbsp; [OH⁻] = 10^(−pOH)<br>
+              pH + pOH = 14 &nbsp;(at 25°C)<br>
+              Kw = [H⁺][OH⁻] = 1.0 × 10⁻¹⁴ &nbsp;(at 25°C)
+            </div>
+            <div class="formula">
+              <span class="fl">pH Scale</span>
+              0 ←——acidic——→ 7 ←——basic——→ 14<br>
+              Each pH unit = 10× change in [H⁺]<br>
+              pH 3 is 100× more acidic than pH 5<br>
+              pH 7 is neutral ([H⁺] = [OH⁻] = 1×10⁻⁷ M)
+            </div>
+          </div>
+          <div>
+            <table>
+              <tr><th>Substance</th><th>pH</th></tr>
+              <tr><td>Battery acid (H₂SO₄)</td><td>~0</td></tr>
+              <tr><td>Stomach acid (HCl)</td><td>~1–2</td></tr>
+              <tr><td>Lemon juice</td><td>~2</td></tr>
+              <tr><td>Vinegar</td><td>~3</td></tr>
+              <tr><td>Black coffee</td><td>~5</td></tr>
+              <tr><td>Pure water</td><td>7</td></tr>
+              <tr><td>Baking soda</td><td>~9</td></tr>
+              <tr><td>Ammonia (NH₃)</td><td>~11</td></tr>
+              <tr><td>Bleach</td><td>~13</td></tr>
+              <tr><td>NaOH (1 M)</td><td>14</td></tr>
+            </table>
+          </div>
+        </div>
+
+        <h4>Calculation Strategies</h4>
+        <div class="grid g2 mt">
+          <div class="worked">
+            <div class="worked-title">Strong Acid → pH</div>
+            <p>Strong acid fully dissociates: [H⁺] = [acid]</p>
+            <div class="step">0.050 M HCl: [H⁺] = 0.050 M</div>
+            <div class="step">pH = −log(0.050) = −log(5.0 × 10⁻²) = <strong>1.30</strong></div>
+          </div>
+          <div class="worked">
+            <div class="worked-title">Strong Base → pH</div>
+            <p>For MOH: [OH⁻] = [base]; for M(OH)₂: [OH⁻] = 2×[base]</p>
+            <div class="step">0.020 M NaOH: [OH⁻] = 0.020 M</div>
+            <div class="step">pOH = −log(0.020) = 1.70</div>
+            <div class="step">pH = 14 − 1.70 = <strong>12.30</strong></div>
+          </div>
+          <div class="worked">
+            <div class="worked-title">pH → Concentration</div>
+            <div class="step">If pH = 3.50, find [H⁺]:</div>
+            <div class="step">[H⁺] = 10^(−3.50) = <strong>3.16 × 10⁻⁴ M</strong></div>
+          </div>
+          <div class="worked">
+            <div class="worked-title">Find pOH from pH</div>
+            <div class="step">If pH = 9.25:</div>
+            <div class="step">pOH = 14 − 9.25 = <strong>4.75</strong></div>
+            <div class="step">[OH⁻] = 10^(−4.75) = 1.78 × 10⁻⁵ M</div>
+          </div>
+        </div>
+        <div class="callout callout-key mt">Log rules you need: log(a × 10^n) = log(a) + n. If [H⁺] = 1.0 × 10⁻⁴, pH = −log(1.0 × 10⁻⁴) = 4.00. If [H⁺] = 5.0 × 10⁻⁴, pH = −log(5.0) − log(10⁻⁴) = −0.699 + 4 = 3.30. Know how to use your calculator: type "−log(value)".</div>
+      </div>
+    </div>
+
+    <div class="acc-item">
+      <div class="acc-header"><div class="acc-left"><span class="acc-alpha">E</span><span class="acc-label">Titrations — Full Guide</span></div><span class="acc-arrow">▾</span></div>
+      <div class="acc-body">
+        <div class="grid g2">
+          <div>
+            <h4>Key Vocabulary</h4>
+            <ul class="cl">
+              <li><strong>Titrant:</strong> The solution of known concentration delivered from the buret</li>
+              <li><strong>Analyte:</strong> The solution of unknown concentration in the flask (Erlenmeyer)</li>
+              <li><strong>Equivalence point:</strong> The point where moles of H⁺ = moles of OH⁻ — stoichiometrically complete neutralization. This is what you're aiming for.</li>
+              <li><strong>Endpoint:</strong> The point where the indicator changes color. Ideally very close to (but not exactly) the equivalence point.</li>
+              <li><strong>Indicator:</strong> A weak acid or weak base that has different colors in its acid and base forms. Changes color at a specific pH range.</li>
+            </ul>
+            <div class="formula mt">At equivalence point:<br>moles_acid = moles_base<br>M_a × V_a = M_b × V_b (for 1:1 reactions)<br><span style="color:var(--muted);font-size:11px;">V must be in the same units (both L or both mL)</span></div>
+          </div>
+          <div>
+            <div class="card">
+              <div class="card-title">Common Indicators</div>
+              <table style="margin-top:6px;">
+                <tr><th>Indicator</th><th>Acid Color</th><th>Base Color</th><th>Range</th></tr>
+                <tr><td>Methyl orange</td><td>Red</td><td>Yellow</td><td>pH 3.1–4.4</td></tr>
+                <tr><td>Litmus</td><td>Red</td><td>Blue</td><td>pH 6–8</td></tr>
+                <tr><td>Phenolphthalein</td><td>Colorless</td><td>Pink/Red</td><td>pH 8.3–10.0</td></tr>
+                <tr><td>Bromothymol blue</td><td>Yellow</td><td>Blue</td><td>pH 6.0–7.6</td></tr>
+              </table>
+              <div class="callout callout-key" style="margin-top:8px;font-size:12px;">Choose an indicator whose color-change range overlaps the equivalence point pH. Strong acid + strong base: any indicator near pH 7. Weak acid + strong base: use phenolphthalein (equivalence ≈ pH 9).</div>
+            </div>
+            <div class="card mt">
+              <div class="card-title">Titration Curve Shapes</div>
+              <ul class="cl">
+                <li><strong>Strong + Strong:</strong> Equivalence at pH 7. Very steep jump near equivalence point.</li>
+                <li><strong>Weak acid + Strong base:</strong> Starts at pH &gt; 1, gradual curve, equivalence point at pH &gt; 7 (basic). Buffer region halfway to equivalence point.</li>
+                <li><strong>Strong acid + Weak base:</strong> Equivalence point at pH &lt; 7 (acidic).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="worked mt">
+          <div class="worked-title">📐 Worked Example — Titration Calculation</div>
+          <p>25.0 mL of HCl(aq) is titrated with 0.150 M NaOH. It takes 32.5 mL of NaOH to reach the equivalence point. Find the concentration of HCl.</p>
+          <div class="step"><strong>moles NaOH used:</strong> n = M × V = (0.150)(0.0325 L) = 0.004875 mol</div>
+          <div class="step"><strong>At equivalence:</strong> moles HCl = moles NaOH = 0.004875 mol</div>
+          <div class="step"><strong>Molarity of HCl:</strong> M = n/V = 0.004875 / 0.0250 L = <strong>0.195 M HCl</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="acc-item">
+      <div class="acc-header"><div class="acc-left"><span class="acc-alpha">F</span><span class="acc-label">Conjugate Acid-Base Pairs</span></div><span class="acc-arrow">▾</span></div>
+      <div class="acc-body">
+        <div class="callout callout-key">A conjugate acid-base pair consists of two species that differ by exactly ONE proton (H⁺). The acid has the H⁺; the base is what's left after the acid loses it.</div>
+        <div class="grid g2">
+          <div>
+            <h4>Formation of Conjugate Pairs</h4>
+            <ul class="cl">
+              <li>Acid donates H⁺ → becomes its <strong>conjugate base</strong> (the species that remains after giving away a proton)</li>
+              <li>Base accepts H⁺ → becomes its <strong>conjugate acid</strong> (the species formed after gaining a proton)</li>
+              <li>Every Brønsted-Lowry acid-base reaction has exactly <strong>2 conjugate pairs</strong></li>
+            </ul>
+            <div class="formula mt">HA + B ⇌ A⁻ + BH⁺<br><span style="color:var(--muted);font-size:11px;">Pair 1: HA/A⁻ (HA is acid, A⁻ is its conjugate base)<br>Pair 2: BH⁺/B (BH⁺ is the conjugate acid of B)</span></div>
+          </div>
+          <div>
+            <div class="card">
+              <div class="card-title">Strength Inversion Rule</div>
+              <ul class="cl">
+                <li><strong>Strong acid</strong> → very <strong>weak conjugate base</strong> (HCl → Cl⁻ is a terrible base)</li>
+                <li><strong>Weak acid</strong> → relatively <strong>stronger conjugate base</strong> (CH₃COOH → CH₃COO⁻ is a decent base)</li>
+                <li><strong>Strong base</strong> → very <strong>weak conjugate acid</strong></li>
+                <li><strong>Weak base</strong> → relatively stronger <strong>conjugate acid</strong></li>
+              </ul>
+              <div class="callout callout-key" style="margin-top:8px;font-size:12px;">Why? If an acid is strong, it gives up H⁺ easily → its conjugate base has no desire to take that H⁺ back → weak base. If an acid is weak, it barely gives up H⁺ → its conjugate base wants to grab it back → stronger base.</div>
+            </div>
+          </div>
+        </div>
+        <h4>Identifying Conjugate Pairs — Table</h4>
+        <table>
+          <tr><th>Acid</th><th>Conjugate Base</th><th>Base</th><th>Conjugate Acid</th><th>Reaction</th></tr>
+          <tr><td>HCl</td><td>Cl⁻</td><td>H₂O</td><td>H₃O⁺</td><td>HCl + H₂O → H₃O⁺ + Cl⁻</td></tr>
+          <tr><td>CH₃COOH</td><td>CH₃COO⁻</td><td>H₂O</td><td>H₃O⁺</td><td>CH₃COOH + H₂O ⇌ H₃O⁺ + CH₃COO⁻</td></tr>
+          <tr><td>H₂O</td><td>OH⁻</td><td>NH₃</td><td>NH₄⁺</td><td>H₂O + NH₃ ⇌ OH⁻ + NH₄⁺</td></tr>
+          <tr><td>H₂CO₃</td><td>HCO₃⁻</td><td>H₂O</td><td>H₃O⁺</td><td>H₂CO₃ + H₂O ⇌ H₃O⁺ + HCO₃⁻</td></tr>
+          <tr><td>H₂O</td><td>OH⁻</td><td>H₂O</td><td>H₃O⁺</td><td>Autoionization of water: 2H₂O ⇌ H₃O⁺ + OH⁻</td></tr>
+        </table>
+        <div class="callout callout-mem mt">Amphoteric species can act as BOTH acid and base depending on context. Water is amphoteric (donates H⁺ to strong bases, accepts H⁺ from strong acids). HCO₃⁻ is amphoteric. HSO₄⁻ is amphoteric. The clue is: if it still has an H⁺ it can donate AND it can accept one, it's amphoteric.</div>
+        <div class="callout callout-warn">Autoionization of water: 2H₂O ⇌ H₃O⁺ + OH⁻ gives Kw = [H₃O⁺][OH⁻] = 1.0×10⁻¹⁴ at 25°C. This means in pure water: [H⁺] = [OH⁻] = 1.0×10⁻⁷ M → pH = 7. This is where pH 7 = neutral comes from.</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</main>
+
+<script>
+  // Tabs
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+
+  // Accordion
+  document.querySelectorAll('.acc-header').forEach(header => {
+    header.addEventListener('click', () => {
+      const item = header.parentElement;
+      item.classList.toggle('open');
+    });
+  });
+</script>
+</body>
+</html>
